@@ -6,6 +6,8 @@ Format: reverse chronological. New work lands under `## Unreleased`; a release m
 
 ## Unreleased
 
+## 1.6.1 — 2026-11-29
+
 - **Source adapters live only in `~/.louie/adapters/`; the project-local `louie-adapters/` location is gone.** Agents following "first `louie-adapters/<name>/` in the project, then `~/.louie/adapters/<name>/`" looked for a local adapter, found none, and searched the repo or stopped instead of moving on to the global one, which is where every real adapter is installed. `<name>` also gave them a path to guess. There is now one location and one instruction: list `~/.louie/adapters/` and follow the `adapter.md` there; never search the project for an adapter. Changed: the tracker paragraph in all twelve init scripts and root `CLAUDE.md`, `louie-source-adapter.md` (location + § Requests outside `louie-from-source`), `louie-from-source` step 1–2, `project-setup.md` § Source Adapters, the adapter mentions in `louie-setup` / `louie-import` / the runbook template, and `louie-update-framework`. The init scripts no longer add `louie-adapters/` to `.gitignore` (existing entries stay) and print a note when a leftover `louie-adapters/` folder exists. **Migration:** move any project-root `louie-adapters/<name>/` to `~/.louie/adapters/<name>/`; run `louie-update-framework` so existing context files get the new paragraph.
 
 ## 1.6.0 — 2026-11-27
