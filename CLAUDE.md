@@ -7,7 +7,7 @@ This project uses **LOUIE** (Lean Orchestration for Unified Intelligent Engineer
 
 **Asked to make a run task?** When the user asks in their own words to turn the parts or sub-tasks discussed into a run task / runner task, follow `_LOUIE_/commands/louie-spec-run.md` — it writes the spec, it does not build. A task or file whose description starts with `# RUN` is executed with `_LOUIE_/commands/louie-run.md`.
 
-**Asked to do something with a task in the tracker** (create, close, update, comment on it, or a `#NNN` task number)? Find the source adapter as described in `_LOUIE_/adapters/louie-source-adapter.md`: first `louie-adapters/<name>/` in the project, then `~/.louie/adapters/<name>/`. Then follow its `adapter.md`. Never say you have no access before checking both places.
+**Asked to do something with a task in the tracker** (create, close, update, comment on it, or a `#NNN` task number)? The source adapter is installed machine-globally in `~/.louie/adapters/`: list that directory and follow the `adapter.md` in the adapter's folder, as described in `_LOUIE_/adapters/louie-source-adapter.md`. Adapters never live in the project, so do not search the repo for one, and never say you have no access before checking `~/.louie/adapters/`.
 
 ## Commands
 

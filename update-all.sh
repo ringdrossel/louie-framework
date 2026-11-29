@@ -365,7 +365,7 @@ for proj in "${PROJECTS[@]}"; do
   # --- apply ----------------------------------------------------------------
 
   # _LOUIE_/ is the tool, wholly framework-owned — replace it outright. Private
-  # source adapters live in louie-adapters/ at the project root, outside it.
+  # source adapters live in ~/.louie/adapters/, outside every project.
   # Skipped when the tree already matches: no churn, no touched mtimes.
   if [ "$LOUIE_DIFFERS" -eq 1 ]; then
     rm -rf "$proj/_LOUIE_"

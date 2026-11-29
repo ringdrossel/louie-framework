@@ -207,16 +207,9 @@ Review the changelog for any changes to agent behavior or templates.
 
 `louie-from-source` pulls tasks from an external system (a task tracker or project management tool) and routes them to the right `louie-*` command. It needs a **source adapter** — a small instruction set implementing `_LOUIE_/adapters/louie-source-adapter.md` for your specific tool.
 
-Adapters are private (they carry endpoints and credentials) and live outside `_LOUIE_/`, in one of two places:
+Adapters are private (they carry endpoints and credentials) and live outside every project, in `~/.louie/adapters/<name>/` (`%USERPROFILE%\.louie\adapters\` on Windows). Install once and every LOUIE project on this machine can pull tasks; credentials never sit in a project tree. There is no per-project adapter location — a `louie-adapters/` folder from an older LOUIE version is no longer read, so move its contents to `~/.louie/adapters/`.
 
-| Location | Scope | When to use |
-|----------|-------|-------------|
-| `~/.louie/adapters/<name>/` | Machine-global — all projects | **Recommended default.** Install once; every LOUIE project on this machine can pull tasks. Credentials never sit in a project tree. |
-| `louie-adapters/<name>/` (project root) | This project only | Override when one project needs a different source or config. Always gitignored — the init scripts add the entry automatically. |
-
-A project-local `louie-adapters/` takes precedence over the global directory.
-
-To install an adapter globally:
+To install an adapter:
 
 ```bash
 mkdir -p ~/.louie/adapters

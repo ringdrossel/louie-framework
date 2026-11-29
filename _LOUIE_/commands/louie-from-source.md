@@ -12,14 +12,10 @@ louie-from-source 42       — fetch task with ID 42
 ## Steps
 
 1. **Determine which adapter is active:**
-   Look for adapters in this order — the first location that contains at least one `<name>/adapter.md` wins:
-   1. `louie-adapters/` at the project root (a sibling of `_LOUIE_/`) — per-project override
-   2. `~/.louie/adapters/` — machine-global install, shared by all projects
-
-   Use the first adapter directory found in the winning location, or — if multiple exist — ask the user which to use (present as a structured choice; see `_LOUIE_/guidelines/interaction-guidelines.md`). If neither location has an adapter, tell the user no source adapter is configured (install one to `~/.louie/adapters/<name>/adapter.md`) and stop.
+   Adapters live only in `~/.louie/adapters/` (machine-global, shared by all projects) — list it directly; never look in the project or search the repo for one. Use the adapter directory containing an `adapter.md`, or — if multiple exist — ask the user which to use (present as a structured choice; see `_LOUIE_/guidelines/interaction-guidelines.md`). If there is none, tell the user no source adapter is configured (install one to `~/.louie/adapters/<name>/adapter.md`) and stop.
 
 2. **Read the adapter instructions:**
-   Load `{adapters-dir}/{adapter}/adapter.md` (from the location resolved in step 1) and follow its operation definitions (endpoints, auth, request/response shapes).
+   Load `~/.louie/adapters/{adapter}/adapter.md` (the adapter chosen in step 1) and follow its operation definitions (endpoints, auth, request/response shapes).
 
 3. **Fetch the task:**
    - If an ID was provided: call `fetch_task(id)`
@@ -49,6 +45,6 @@ louie-from-source 42       — fetch task with ID 42
 
 ## Notes
 
-- This command is the public, tool-agnostic entry point. All source-specific behaviour (endpoints, auth, payloads) lives in a private adapter (`louie-adapters/<name>/adapter.md` in the project, or `~/.louie/adapters/<name>/adapter.md` machine-global), never in `_LOUIE_/`.
+- This command is the public, tool-agnostic entry point. All source-specific behaviour (endpoints, auth, payloads) lives in a private adapter (`~/.louie/adapters/<name>/adapter.md`, machine-global), never in `_LOUIE_/` or the project.
 - If any adapter call fails (auth, network, unexpected shape), surface the error and stop — don't silently continue or fabricate a task.
 - **Agentic composition:** when an autonomous agent (not a human) is driving this command, run the routed command with `--agentic` — the concept becomes the task spec for Tom's evidential gate, and the run ends in a run report instead of chat gates. Mirror the run-report `Status` back via `update_status` — an agentic run never merges either, so `completed` maps to your review/handoff state (leave it at "In LOUIE" if you have none), never "Done"; `needs-human` / `blocked` → your escalation state. See `_LOUIE_/workflow/agentic-mode.md`.

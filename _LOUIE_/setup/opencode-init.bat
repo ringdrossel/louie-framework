@@ -42,7 +42,7 @@ echo **Operating autonomously?** If no human can answer prompts in this session,
 echo.
 echo **Asked to make a run task?** When the user asks in their own words to turn the parts or sub-tasks discussed into a run task / runner task, follow `_LOUIE_/commands/louie-spec-run.md` — it writes the spec, it does not build. A task or file whose description starts with `# RUN` is executed with `_LOUIE_/commands/louie-run.md`.
 echo.
-echo **Asked to do something with a task in the tracker** ^(create, close, update, comment on it, or a `#NNN` task number^)? Find the source adapter as described in `_LOUIE_/adapters/louie-source-adapter.md`: first `louie-adapters/^<name^>/` in the project, then `~/.louie/adapters/^<name^>/`. Then follow its `adapter.md`. Never say you have no access before checking both places.
+echo **Asked to do something with a task in the tracker** ^(create, close, update, comment on it, or a `#NNN` task number^)? The source adapter is installed machine-globally in `~/.louie/adapters/`: list that directory and follow the `adapter.md` in the adapter's folder, as described in `_LOUIE_/adapters/louie-source-adapter.md`. Adapters never live in the project, so do not search the repo for one, and never say you have no access before checking `~/.louie/adapters/`.
 echo.
 echo ### Commands
 echo.
@@ -114,27 +114,13 @@ echo.
 echo Done! !count! commands installed.
 echo.
 
-:: Source adapters (louie-from-source) - keep private adapters out of version control
-findstr /b /c:"louie-adapters/" "%LOUIE_DIR%\.gitignore" >nul 2>&1
-if errorlevel 1 (
-    echo.>> "%LOUIE_DIR%\.gitignore"
-    echo # Private LOUIE source adapters - credentials, never commit>> "%LOUIE_DIR%\.gitignore"
-    echo louie-adapters/>> "%LOUIE_DIR%\.gitignore"
-    echo   Added louie-adapters/ to .gitignore
-)
-
-:: Report source-adapter availability - project-local louie-adapters\ overrides %USERPROFILE%\.louie\adapters
+:: Report source-adapter availability - adapters live only in %USERPROFILE%\.louie\adapters
 set "ADAPTER_SCOPE="
 set "ADAPTER_LIST="
 if exist "%LOUIE_DIR%\louie-adapters\" (
-    for /d %%a in ("%LOUIE_DIR%\louie-adapters\*") do (
-        if exist "%%a\adapter.md" (
-            set "ADAPTER_SCOPE=project"
-            set "ADAPTER_LIST=!ADAPTER_LIST!%%~nxa "
-        )
-    )
+    echo   Note: louie-adapters\ in this project is no longer read - move its adapters to %%USERPROFILE%%\.louie\adapters\.
 )
-if not defined ADAPTER_SCOPE if exist "%USERPROFILE%\.louie\adapters\" (
+if exist "%USERPROFILE%\.louie\adapters\" (
     for /d %%a in ("%USERPROFILE%\.louie\adapters\*") do (
         if exist "%%a\adapter.md" (
             set "ADAPTER_SCOPE=global"

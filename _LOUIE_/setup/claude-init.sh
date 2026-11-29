@@ -83,7 +83,7 @@ This project uses **LOUIE** (Lean Orchestration for Unified Intelligent Engineer
 
 **Asked to make a run task?** When the user asks in their own words to turn the parts or sub-tasks discussed into a run task / runner task, follow `_LOUIE_/commands/louie-spec-run.md` — it writes the spec, it does not build. A task or file whose description starts with `# RUN` is executed with `_LOUIE_/commands/louie-run.md`.
 
-**Asked to do something with a task in the tracker** (create, close, update, comment on it, or a `#NNN` task number)? Find the source adapter as described in `_LOUIE_/adapters/louie-source-adapter.md`: first `louie-adapters/<name>/` in the project, then `~/.louie/adapters/<name>/`. Then follow its `adapter.md`. Never say you have no access before checking both places.
+**Asked to do something with a task in the tracker** (create, close, update, comment on it, or a `#NNN` task number)? The source adapter is installed machine-globally in `~/.louie/adapters/`: list that directory and follow the `adapter.md` in the adapter's folder, as described in `_LOUIE_/adapters/louie-source-adapter.md`. Adapters never live in the project, so do not search the repo for one, and never say you have no access before checking `~/.louie/adapters/`.
 
 ### Commands
 
@@ -152,21 +152,12 @@ echo ""
 echo "Done! $count commands installed."
 echo ""
 
-# Source adapters (louie-from-source) — keep private adapters out of version control
-if ! grep -qs '^louie-adapters/' "$LOUIE_DIR/.gitignore"; then
-  {
-    echo ""
-    echo "# Private LOUIE source adapters (credentials) — never commit"
-    echo "louie-adapters/"
-  } >> "$LOUIE_DIR/.gitignore"
-  echo "  Added louie-adapters/ to .gitignore"
-fi
-
-# Report source-adapter availability (project-local louie-adapters/ overrides ~/.louie/adapters)
+# Report source-adapter availability (adapters live only in ~/.louie/adapters)
 GLOBAL_ADAPTERS="$HOME/.louie/adapters"
-if ls "$LOUIE_DIR/louie-adapters"/*/adapter.md > /dev/null 2>&1; then
-  echo "  Source adapters (project): $(cd "$LOUIE_DIR/louie-adapters" && ls -d */ | tr -d '/' | tr '\n' ' ')"
-elif ls "$GLOBAL_ADAPTERS"/*/adapter.md > /dev/null 2>&1; then
+if [ -d "$LOUIE_DIR/louie-adapters" ]; then
+  echo "  Note: louie-adapters/ in this project is no longer read — move its adapters to ~/.louie/adapters/."
+fi
+if ls "$GLOBAL_ADAPTERS"/*/adapter.md > /dev/null 2>&1; then
   echo "  Source adapters (global): $(cd "$GLOBAL_ADAPTERS" && ls -d */ | tr -d '/' | tr '\n' ' ')"
 else
   echo "  No source adapters found — louie-from-source will be unavailable."

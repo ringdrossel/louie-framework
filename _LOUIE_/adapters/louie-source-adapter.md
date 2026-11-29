@@ -4,16 +4,16 @@ A LOUIE source adapter connects an external task or project management system
 to the LOUIE workflow. Any system can serve as a task source by implementing
 this interface.
 
-Concrete adapters live **outside** `_LOUIE_/`, in one of two places:
+Concrete adapters live **outside** `_LOUIE_/` and outside the project, in
+exactly one place: `~/.louie/adapters/<name>/` (`%USERPROFILE%\.louie\adapters\`
+on Windows) — a machine-global install shared by every LOUIE project. Install
+once, it works everywhere, and credentials never sit in a project tree.
 
-1. `louie-adapters/<name>/` at the project root (sibling of `_LOUIE_/`) — a
-   per-project override, always gitignored (the init scripts ensure this)
-2. `~/.louie/adapters/<name>/` (`%USERPROFILE%\.louie\adapters\` on Windows) —
-   a machine-global install shared by every LOUIE project; the recommended
-   default (install once, works everywhere, credentials never sit in a
-   project tree)
-
-A project-local `louie-adapters/` takes precedence over the global directory.
+To find the adapter, list `~/.louie/adapters/` and read `<name>/adapter.md`.
+Do not look for an adapter in the project and do not search the repo for one:
+there is no project-local adapter location. A `louie-adapters/` folder at a
+project root is a leftover from older LOUIE versions and is not read; tell the
+user to move it to `~/.louie/adapters/`.
 `_LOUIE_/` itself stays fully tool-agnostic: it defines this interface and the
 `louie-from-source` command, and names no specific source system.
 
@@ -81,9 +81,8 @@ Only needed if concepts are generated outside the source system.
 Any request about a task in the source system uses the same adapter lookup,
 not only `louie-from-source`. That includes creating a task, closing one,
 writing its resolution, commenting on it, or a bare `#NNN` task number in
-conversation. Check the project's `louie-adapters/<name>/` first, then
-`~/.louie/adapters/<name>/`, and follow that `adapter.md`. Say the source
-system is unreachable only after both places came up empty.
+conversation. List `~/.louie/adapters/` and follow that `adapter.md`. Say the
+source system is unreachable only after `~/.louie/adapters/` came up empty.
 
 The rules above still apply to these requests: before a close
 (`update_status(id, "Done")`), write a resolution with `update_task`, unless
