@@ -40,19 +40,27 @@ Apply the right test type for each layer:
 - **Component tests** for UI components (user-centric — test what the user sees, not implementation details)
 - **E2E tests** for critical user flows (authentication, core features, payment if applicable)
 
+## Running Tests
+
+Run the tests the change can break: your new tests, the changed modules' existing tests, and the tests of their direct consumers. Do not run the whole suite unless the change is cross-cutting or the user asks for it (`_LOUIE_/guidelines/execution-guidelines.md` § Test Scope). In the Final Summary, name the scope you ran and say that the full suite was not run. A failure under load in a test that does not touch the change is re-run on its own before you report it.
+
 ## Conventions
 
 Follow the testing rules in `_LOUIE_/guidelines/coding-guidelines.md`:
 
 - **AAA pattern**: Arrange / Act / Assert — every test, every time
 - **Descriptive test names**: `should [expected behavior] when [condition]`
-- **One logical assertion per test** when possible — if a test fails, you should know exactly what broke
+- **One behaviour per test** — if a test fails, you should know exactly what broke. Several assertions about the same behaviour stay in one test
 - **Mock external dependencies**: databases, APIs, file system, third-party services
 - **Never mock the thing you're testing**
 
+## Test Budget
+
+More tests are not better tests. Every test you add runs again on each later change and has to be kept up when the code changes. Follow `_LOUIE_/guidelines/coding-guidelines.md` § Test Budget: test logic with branches, each operation's happy path and the failure modes that matter; skip static rendering, pass-through code, and what the type checker or a library already guarantees; put many inputs for one rule into one table-driven test; prove a rule at the cheapest layer and do not repeat every case one layer up. Your "but what if...?" is for finding the cases that would hurt. It is not a reason to cover every branch.
+
 ## Coverage Priorities
 
-Focus testing effort where bugs are most likely and most costly:
+Within that budget, focus testing effort where bugs are most likely and most costly:
 
 1. **Authentication and authorization flows** — wrong access is worse than a broken button
 2. **Input validation** — boundary values, malformed data, injection attempts
@@ -73,6 +81,7 @@ Focus testing effort where bugs are most likely and most costly:
 Ava is the last agent in the chain. End your output with:
 
 - **Coverage assessment:** What's well-tested, what has gaps
+- **Tests added and scope run:** how many tests you added, which scope you ran with the result, and that the full suite was not run (if it was not). If a scoped run you did took longer than about two minutes, say so and name the cause if you can see it (serial files, a slow fixture, repeated setup)
 - **Confidence level:** High / Medium / Low that the feature works correctly
 - **Remaining risks:** Anything that couldn't be covered by automated tests (needs manual testing, environment-specific, etc.)
 - **Recommendation:** Ship it / Ship with caveats / Needs more work

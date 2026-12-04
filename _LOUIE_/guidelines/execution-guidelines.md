@@ -93,6 +93,36 @@ Parallelism and gates compose by **containment**: concurrency lives strictly ins
 - **Deviation tripwire in a parallel branch:** the branch pauses *itself* — the subagent stops and returns `paused: <what diverged>` instead of a result. Sibling branches run to completion (finishing independent work wastes nothing). The orchestrator presents the pause content-first (two-turn gate) alongside the completed branches' narration, and dispatches **no new packages** while a pause is unresolved.
 - **Narration:** auto-pilot's "suppress blocking, not visibility" rule extends naturally — narrate each package's start and finish in chat as results come in.
 
+## Test Scope
+
+Run the tests the change can break, not the whole suite. On a real project the full suite takes many minutes (integration tests against a database, e2e against a dev server). Running it after every edit and every fix round costs more time than it finds bugs. Default scope:
+
+1. **The tests of the changed files**: new and edited tests, plus the existing test files for every changed module.
+2. **Their direct consumers**: tests of the code that imports a changed module or reads a changed contract (API response shape, error codes, schema type). Find them with a quick search for the module or symbol names; one level deep is enough.
+3. **Typecheck and lint over the project.** They are fast and catch the consumers that have no tests.
+4. **E2E only for the flows the change touches**: the spec of that flow, not the whole e2e run.
+
+Run the **full suite** only when one of these is true:
+
+- the change is cross-cutting: shared libraries or utilities, the database schema or migrations, build or test configuration, test helpers or fixtures, or a dependency upgrade;
+- the chain is `louie-setup`: the first build of a project ends with one full run (step 12b there), with or without auto-pilot;
+- the user asks for it;
+- a release or deploy step requires it.
+
+Otherwise do not run it during the chain.
+
+**The final summary names the scope.** Every chain ends by stating which tests ran and that the full suite did not ("sync tests + route + auto-sync consumers: 110 passed; full suite not run").
+
+**Step-by-step only: `louie-feature`, `louie-extend` and `louie-bugfix` then offer the full run.** When the chain did not run on auto-pilot, ask after that summary, in its own response (two-turn gate, `_LOUIE_/guidelines/interaction-guidelines.md`): **Run the full suite now** / **Continue without it**. Skip the question when the full suite already ran in this chain. A failure in that run is handled like any regression: it goes to Max, not into a silent fix. `louie-update` and `louie-test` only state the scope and do not ask.
+
+**Auto-pilot is always scoped.** A chain on auto-pilot (runbook setting, `--auto`, or chosen at the plan-agreement gate) does not offer the full run and does not run it. Its pre-merge summary states the scope that ran, nothing more. The cross-cutting rule above still applies.
+
+**Unattended runs.** A single `--agentic` session is scoped like auto-pilot; its run report states the scope that ran. A `louie-run` orchestrator runs the full suite **once**, after the last sub-task is built and before the After steps, never once per sub-task: a run builds several features on one tree. It reports failing tests in the handoff and does not start a fix on its own.
+
+**Use the commands in `tech-stack.md` § Test Commands** (one file or feature, related to changed files, unit only, integration only, one e2e flow, full suite). If the section is missing in an older project, pass the test paths to the runner directly.
+
+**A single failure under load is not yet a regression.** A test that times out in a batch run but does not touch the changed code is re-run on its own before it is reported. Report it as red only if it fails alone too, or if it touches the change.
+
 ## Hard Rules (both modes)
 
 1. **Gates serialize.** Concurrency exists only between gates, never across one. Two simultaneous dialogs is never acceptable.

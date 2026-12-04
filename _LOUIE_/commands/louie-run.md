@@ -45,8 +45,9 @@ The orchestrator is the session that runs this command. It is one session from s
    - `0` with `Status: completed` (only under `Mode: attended`, after `--once`) → report the unit, ask whether to continue; yes → step 4.
    - `10` (`needs-human`) → bring every parked question (`Pending decision:`) to the user in one message. Record each answer in the feature's `requirements.md` § Assumptions or `decisions.md`, commit, and go back to step 4 — the loop resumes where it stopped.
    - `2` (three crashes in a row, or the loop process was killed), `11` (`blocked`), `12` (`--max-runs` reached) → report the reason with the log path, and ask whether to rerun step 4 or stop here.
-6. **After the build**, in order — usually live acceptance with the user. Report per step what worked.
-7. **Handoff.** With an adapter, write a resolution on **every sub-task** (`update_task(id, resolution)`: what was built, assumptions made, review and test results, what is left — from its run report) and on **the run task** (the summary across all sub-tasks, plus the After-the-build results). Without one, put the same summary in the final message. **Close nothing:** every task stays "In LOUIE" until the user has tested and merged (`louie-from-source` step 7). The final message names the next action: test, then merge.
+6. **Full suite, once.** With `Status: done`, run the project's full test suite one time (`tech-stack.md` § Test Commands; rule: `_LOUIE_/guidelines/execution-guidelines.md` § Test Scope). The sub-task sessions ran scoped tests only. Do not fix failures here: list the failing tests, with the sub-task they most likely belong to, in the handoff.
+7. **After the build**, in order — usually live acceptance with the user. Report per step what worked.
+8. **Handoff.** With an adapter, write a resolution on **every sub-task** (`update_task(id, resolution)`: what was built, assumptions made, review and test results, what is left — from its run report) and on **the run task** (the summary across all sub-tasks, plus the After-the-build results). Without one, put the same summary in the final message. **Close nothing:** every task stays "In LOUIE" until the user has tested and merged (`louie-from-source` step 7). The final message names the next action: test, then merge.
 
 ## Agentic
 

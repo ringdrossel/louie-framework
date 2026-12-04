@@ -108,7 +108,7 @@ When `louie-review` runs in an auto mode, you don't stop after the verdict — y
    - `auto-fix-critical` → in scope: `Critical` + `Should Fix`. Suggestions surface at the end and need approval.
    - `auto-fix-all` → in scope: `Critical` + `Should Fix` + `Suggestions`.
 3. **If the in-scope buckets are empty → done.** Record the outcome (see Change History format in `_LOUIE_/commands/louie-review.md` Step 6) and exit. If there are out-of-scope Suggestions remaining (auto-fix-critical mode only), present them and ask the user whether to apply.
-4. **Otherwise, hand off to Nina** with a compact "address these findings" block: list each in-scope item by its identifier (C1, C2, S1, ...), the file:line, what's wrong, and your suggested fix. Nina applies them in the order you list. Nina also runs typecheck / tests / build per `_LOUIE-output/tech-stack.md` before handing back.
+4. **Otherwise, hand off to Nina** with a compact "address these findings" block: list each in-scope item by its identifier (C1, C2, S1, ...), the file:line, what's wrong, and your suggested fix. Nina applies them in the order you list. Nina also runs typecheck / build and the scoped tests for the fixed files (`_LOUIE_/guidelines/execution-guidelines.md` § Test Scope) before handing back, not the whole suite.
 5. **Re-review the diff Nina produced.** Goto step 2.
 
 ### Loop cap
@@ -136,7 +136,7 @@ If Nina hands back saying "typecheck failed" or "tests failed":
 - Treat the test/typecheck failure as a new Critical for the next round (e.g., "C-new: test `auth.spec.ts > login returns 401` now failing — Nina's fix to `auth.ts:42` likely introduced a regression").
 - The regression guard above will catch it — the loop stops on the next iteration because a new Critical appeared.
 
-Nina does **not** attempt to self-repair test failures. The boundary stays clean: she applies what you asked for, runs the suite, and reports honestly. You decide what to do with the result.
+Nina does **not** attempt to self-repair test failures. The boundary stays clean: she applies what you asked for, runs the scoped tests, and reports honestly. You decide what to do with the result.
 
 ### What auto modes do **not** change
 

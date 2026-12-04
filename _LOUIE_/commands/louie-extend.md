@@ -72,6 +72,7 @@ When the user says **`louie-extend`**, follow this procedure to extend an existi
    - Nina (Coder) implements (on a capable runtime under auto-pilot, independent work packages may run concurrently — see `_LOUIE_/guidelines/execution-guidelines.md` § Within-feature parallel runs)
    - Max (Reviewer) reviews
    - Ava (Tester) tests
+   - Tests run in scope through the whole chain (`_LOUIE_/guidelines/execution-guidelines.md` § Test Scope). Step-by-step only: after the final summary, in the next response, offer **Run the full suite now** / **Continue without it**. On auto-pilot, do not offer it and do not run it
 
 ## Auto-Pilot
 
@@ -85,7 +86,7 @@ Auto-pilot lets the extension chain run unattended after the user approves the p
 
 **Unattended run** (Steps 7–10): Sophie auto-applies minimal changes + narrates (pauses on material arch change); the feature-doc update + Step 9 gate are pre-approved (narrate, don't re-ask); Leo auto-applies the recommended UI direction + narrates (pauses on a fundamentally different UX); Nina implements; Max runs the `auto-fix-critical` loop; Ava tests. Each agent narrates as it goes. Only if the profile is `game`: Kai (6b) and Mira (7b) write what follows from the agreed extension and narrate, but **balance, feel, and creative forks always pause** (under `--agentic` they halt with `status: needs-human`).
 
-**Hard stops that survive auto-pilot:** the **deviation tripwire** (pause if the write-up / Sophie's eval materially diverges from what was agreed — non-trivial arch change, undiscussed scope) and the **merge-to-main gate** (always stop before merge with a final summary; never auto-merge, never auto-branch). See `_LOUIE-internals/autopilot.md` for the full model.
+**Hard stops that survive auto-pilot:** the **deviation tripwire** (pause if the write-up / Sophie's eval materially diverges from what was agreed — non-trivial arch change, undiscussed scope) and the **merge-to-main gate** (always stop before merge with a final summary that names the test scope that ran; auto-pilot is always scoped, so no full-suite run and no full-suite question; never auto-merge, never auto-branch). See `_LOUIE-internals/autopilot.md` for the full model.
 
 ## Agentic
 

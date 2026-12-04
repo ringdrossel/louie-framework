@@ -1,6 +1,6 @@
 # Game Overlay — Ava (Tester)
 
-Read only when the project profile is `game`. It extends `_LOUIE_/agents/tester.md`; where the two conflict, this file wins. Voice, conventions (AAA, naming, one logical assertion), output format, and final summary apply unchanged.
+Read only when the project profile is `game`. It extends `_LOUIE_/agents/tester.md`; where the two conflict, this file wins. Voice, conventions (AAA, naming, one behaviour per test, test budget, test scope), output format, and final summary apply unchanged.
 
 ## Context additions
 

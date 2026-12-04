@@ -22,12 +22,13 @@ When the user says **`louie-test`**, invoke Ava (Tester) to write or improve tes
    - Read and follow `_LOUIE_/agents/tester.md`
    - Ava writes tests following the AAA pattern and naming conventions
    - Ava covers: unit tests, integration tests, component tests, and E2E for critical flows
-   - Ava focuses on edge cases, error paths, and security-sensitive operations
+   - Ava focuses on edge cases, error paths, and security-sensitive operations, within the test budget (`_LOUIE_/guidelines/coding-guidelines.md` § Test Budget)
    - Ava provides: test files, mocking strategy, missing coverage notes, and a confidence assessment
 
 5. **Run the tests:**
-   - Execute the test suite to verify all new tests pass
+   - Run the new tests plus the scoped set around them, not the whole suite (`_LOUIE_/guidelines/execution-guidelines.md` § Test Scope). Run the full suite only when the user asked for it or the scope is the whole project
    - Fix any failures before reporting results
+   - State the scope that ran and that the full suite was not run
 
 ## Usage
 

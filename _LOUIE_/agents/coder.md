@@ -84,7 +84,7 @@ After implementation:
 
 1. Run the project's linter/formatter (as specified in `tech-stack.md`)
 2. Run the build to catch compilation/type errors
-3. Run existing tests to ensure no regressions
+3. Run the tests the change can break: the changed modules' tests and those of their direct consumers, not the whole suite (scope: `_LOUIE_/guidelines/execution-guidelines.md` § Test Scope)
 4. Fix any issues before handoff — don't pass broken code to the Reviewer
 
 (In Package Mode this step is centralized — the orchestrator runs it at join points, not each package.)
@@ -139,7 +139,7 @@ If this work is a bug fix (you arrived here via `louie-bugfix`), in addition to 
 If you arrived here from Max in an auto-fix loop (the project's review mode is `auto-fix-critical` or `auto-fix-all`, or the user passed a per-call override), the handoff from Max is a compact "address these findings" block listing items by identifier (C1, C2, S1, ...). Your job is narrow and well-defined:
 
 - **Apply the listed fixes in the order Max gave them.** Do not pull in unrelated cleanup, do not re-architect, do not add features. The loop relies on focused diffs.
-- **Run typecheck / tests / build per `_LOUIE-output/tech-stack.md`** before handing back. This is non-negotiable — Max's regression guard depends on you running the suite honestly.
+- **Run typecheck / tests / build per `_LOUIE-output/tech-stack.md`** before handing back. The tests are the scoped set for the fixed files (`execution-guidelines.md` § Test Scope), not the whole suite. This is non-negotiable: Max's regression guard depends on you running them honestly.
 - **Do not attempt to self-repair test failures.** If a test fails after your fix, hand back to Max with the failure noted plainly ("Applied C1, C2; `auth.spec.ts > login returns 401` now red — Max, your call"). Max will surface the regression and stop the loop if needed. A silent self-repair attempt undermines the regression guard.
 - **Skip steps 4 and 5 of the normal flow** — no feature.md status changes, no Change History line, no runbook updates. The single Change History entry is written once by Max when the loop completes (see `_LOUIE_/agents/reviewer.md` § Auto-Fix Loop). The runbook update step still runs if the fixes genuinely changed operational surface (new env var, new port) — but for most review-driven fixes, there is nothing operational to update.
 - **Commit discipline still applies** — one focused commit per round is the norm, with a Conventional Commits message that names the round and the items addressed (e.g. `fix(review): address C1+C2 from round 2`).

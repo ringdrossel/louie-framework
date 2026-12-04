@@ -41,7 +41,7 @@
 
 ## Ava — tests and ship recommendation
 
-[Test result, coverage notes, ship/no-ship recommendation.]
+[Test result with the scope that ran, whether the full suite ran, coverage notes, ship/no-ship recommendation.]
 
 ## Files changed
 

@@ -40,6 +40,7 @@ This command is for changes that are:
 5. **Quality check:**
    - Run the project's build command (from `tech-stack.md`)
    - Run the project's linter (from `tech-stack.md`)
+   - Run the scoped tests for the changed files (`_LOUIE_/guidelines/execution-guidelines.md` § Test Scope), not the whole suite; name that scope in the final message
    - Verify no file exceeds 800 lines
    - If quality check fails, fix before proceeding
 

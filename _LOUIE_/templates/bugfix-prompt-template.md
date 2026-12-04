@@ -17,7 +17,8 @@ PROCEDURE:
 2. Read feature.md, decisions.md, and recent bugfixes/* completely
 3. Analyze the problem
 4. Fix the bug (following coding guidelines)
-5. Run linter and tests to verify the fix
+5. Run the linter and the tests the fix can break (changed modules and their
+   direct consumers, not the whole suite) to verify the fix
 6. Create _LOUIE-output/implementations/<feature>/bugfixes/<YYYY-MM-DD>-<slug>.md
    from _LOUIE_/templates/bugfix-template.md
 7. Append the new fix as a row in _LOUIE-output/bugfixes/overview.md (top of the

@@ -25,6 +25,7 @@ If you're adding content here, keep it framework-internal. Nothing in this folde
 | `profiles.md` | Project profiles design — optional `game` profile, overlays vs forked agents, separate folder, three-part gating, how future profiles plug in |
 | `language.md` | Language setting design — Conversation/Documents keys, auto-detect-and-persist, BMAD prior art, single-source-of-truth placement |
 | `production-readiness.md` | Production-readiness guideline design — default-on, bounded/unbounded trigger, per-agent hooks, game split |
+| `testing.md` | Test scope and test budget design — scoped runs instead of the full suite, full-suite choice at the merge gate, test commands in `tech-stack.md`, what Ava does not test |
 | `continue.md` | `louie-continue` design — artifact+git resume, no stored progress, why not chat-recovery |
 | `adapters.md` | Source-adapter layer — public interface + `louie-from-source`, public/private split, concept handoff |
 | `install.md` | One-liner install design — `curl \| bash` bootstrapper, allowlist copy, guards, the `/dev/tty` constraint |

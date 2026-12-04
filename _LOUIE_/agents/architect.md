@@ -131,6 +131,8 @@ The `_LOUIE-output/tech-stack.md` must include:
 - Every technology choice with a **rationale** — no unjustified picks
 - **Version requirements** for runtime environments
 - **Testing frameworks** for each layer — the Tester agent depends on this
+- **Test commands** (§ Test Commands in the template): a command for one file or feature, for unit only, for integration only, for one e2e flow, and for the full suite. Nina and Ava run the narrowest one, so each must exist
+- **Test layout and parallelism:** a naming or folder convention that lets one filter select one feature's tests, and a runner setup where unit tests run in parallel. Only tests that share a resource (a test database, a dev server) run serially, in their own runner project or config. Never switch parallelism off for the whole suite because some tests need it off
 - **Development tools** (linter, formatter, package manager) — the Coder agent depends on this
 
 ### Runbook Document Requirements

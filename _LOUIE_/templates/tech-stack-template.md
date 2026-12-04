@@ -44,6 +44,22 @@ Last Updated: YYYY-MM-DD
 - **Formatter:** [e.g., Prettier]
 - **Package Manager:** [e.g., pnpm, NuGet]
 
+## Test Commands
+
+> Agents run the narrowest command that covers a change. The full suite is not the default. Tests are named or placed so that one path or name filter selects one feature's tests (state the convention in **Layout**).
+
+- **Layout:** [e.g., `tests/unit/<feature>/`, `tests/integration/<feature>/`, or `<feature>-*.test.ts`]
+- **Parallelism:** [unit tests run in parallel; tests that share a resource (test database, dev server) run serially in their own runner project or config]
+
+| Scope | Command |
+|-------|---------|
+| One file or one feature | [e.g., `pnpm vitest run tests/unit/sync`] |
+| Tests related to changed files | [e.g., `pnpm vitest related <files>`; leave out if the runner has none] |
+| Unit only | [cmd] |
+| Integration only | [cmd] |
+| One e2e flow | [e.g., `pnpm playwright test sync.spec.ts`] |
+| Full suite | [cmd] |
+
 ## Version Requirements
 
 - [e.g., Node.js >= 20, .NET >= 8]

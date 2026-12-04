@@ -84,7 +84,7 @@ The report starts with a machine-readable header — branch on `Status`:
 | `needs-human` | A decision fork (tripwire, scope-defining gap); resumable | Surface the `Pending decision` line to a human; resume after it's answered |
 | `blocked` | Environmental/hard failure (missing prerequisites, tests can't run) | Escalate; not resolvable by re-running |
 
-The prose body is the pre-merge summary for the human reviewer: Tom's playback + assumptions, Sophie's decision, Leo's direction, Max's rounds, Ava's verdict, files changed, follow-up tasks. Template: `_LOUIE_/templates/run-report-template.md`.
+The prose body is the pre-merge summary for the human reviewer: Tom's playback + assumptions, Sophie's decision, Leo's direction, Max's rounds, Ava's verdict, the test scope that ran (an agentic session runs scoped tests only, see `_LOUIE_/guidelines/execution-guidelines.md` § Test Scope), files changed, follow-up tasks. Template: `_LOUIE_/templates/run-report-template.md`.
 
 ## Resuming
 

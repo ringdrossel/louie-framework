@@ -51,9 +51,19 @@ These guidelines apply to ALL code in this project, regardless of language or fr
 
 - **Test naming**: `should [expected behavior] when [condition]`
 - **AAA pattern**: Arrange / Act / Assert
-- One logical assertion per test when possible
+- One behaviour per test. Several assertions about the same behaviour belong in one test; don't split them into one test per assertion
 - Mock external dependencies (DB, APIs, file system)
 - Test edge cases: empty inputs, nulls, auth failures, limits
+
+### Test Budget
+
+Every test runs again on each later change and has to be kept up when the code changes. Write the tests that would catch a real bug, and stop there.
+
+- **Write tests for:** logic with branches or calculations; each operation's happy path; the failure modes that matter (auth, validation, data integrity); a regression test for every fixed bug.
+- **Don't write tests for:** static rendering (a label or a button is present); pass-through wrappers and plain getters; what the type checker or the schema library already guarantees; the behaviour of the framework or a library; the same rule a second time at another layer.
+- **Table-driven cases:** many inputs for one rule are one parameterized test (`it.each`, `[Theory]`, a table loop), not one test per input.
+- **Pick the cheapest layer that proves it:** a rule in a pure function gets unit tests; the integration test then checks the wiring once and does not repeat every case.
+- **E2E is for critical user flows only**, one test per flow.
 
 ## Frontend-Specific (when applicable)
 

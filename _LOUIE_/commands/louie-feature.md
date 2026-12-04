@@ -84,6 +84,7 @@ When the user says **`louie-feature`**, follow this procedure to add a new featu
 12. **Invoke Ava (Tester):**
     - Read and follow `_LOUIE_/agents/tester.md`
     - Ava writes tests and gives a ship recommendation
+    - Tests run in scope through the whole chain (`_LOUIE_/guidelines/execution-guidelines.md` § Test Scope). Step-by-step only: after the final summary, in the next response, offer **Run the full suite now** / **Continue without it**. On auto-pilot, do not offer it and do not run it
     - **Overlap (optional, auto-pilot + capable runtime):** Max (11) and Ava (12) may be dispatched together after Nina — Ava starts from `feature.md` + `requirements.md`, then folds Max's "Key concerns" into a top-up pass; if Max requires fixes, Ava's suite re-runs against the fixed code. See `_LOUIE_/guidelines/execution-guidelines.md` § Reviewer/Tester Overlap. Default and manual mode: serial, Max then Ava.
 
 13. **Sync overview + roadmap status:**
@@ -126,7 +127,7 @@ Auto-pilot lets the chain run unattended after the user approves the plan, stopp
 
 **Hard stops that survive auto-pilot:**
 - **The deviation tripwire** — if writing the plan, Sophie's eval, or the phase breakdown materially diverges from what was agreed (non-trivial arch change, an undiscussed phase, scope clearly larger than the conversation implied, a fundamentally different UX), **pause** and surface the fork (content-first, two-turn gate). It's a judgment call; when unsure, pause.
-- **The merge-to-main gate** (Critical Rule #3). Auto-pilot **always stops before merge** with a final summary: what was built, Sophie's decision, Leo's direction (if any), Max's review outcome (rounds + deferred Suggestions), Ava's result + ship recommendation, files changed, and the merge decision left to the user. Never auto-merge.
+- **The merge-to-main gate** (Critical Rule #3). Auto-pilot **always stops before merge** with a final summary: what was built, Sophie's decision, Leo's direction (if any), Max's review outcome (rounds + deferred Suggestions), Ava's result + ship recommendation, the test scope that ran (and that the full suite did not), files changed, and the merge decision left to the user. Auto-pilot is always scoped: no full-suite run and no full-suite question (`_LOUIE_/guidelines/execution-guidelines.md` § Test Scope). Never auto-merge.
 - Then complete Step 13 (sync overview + roadmap) as usual.
 
 ## Agentic

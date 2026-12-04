@@ -38,7 +38,7 @@ When the user says **`louie-bugfix`**, follow this procedure to diagnose and fix
    - Read and follow `_LOUIE_/agents/coder.md`
    - Nina analyzes the problem in the context of the feature document and architecture
    - Nina implements the fix following coding guidelines
-   - Nina runs linter and tests to verify the fix
+   - Nina runs the linter and the scoped tests to verify the fix (`_LOUIE_/guidelines/execution-guidelines.md` § Test Scope), not the whole suite
    - Nina creates the bug-fix doc using `_LOUIE_/templates/bugfix-template.md`:
      - **Per-feature fix:** `_LOUIE-output/implementations/[feature-name]/bugfixes/<YYYY-MM-DD>-<slug>.md`
      - **Cross-cutting fix:** `_LOUIE-output/bugfixes/<YYYY-MM-DD>-<slug>.md` (top-level)
@@ -56,6 +56,11 @@ When the user says **`louie-bugfix`**, follow this procedure to diagnose and fix
    - Read and follow `_LOUIE_/agents/tester.md`
    - Ava verifies the fix with a targeted test
    - Ava adds a regression test to prevent the bug from returning
+   - Ava runs the regression test and the scoped set around the fix, not the whole suite
+
+8. **Final summary and full-suite choice:**
+   - Summarize the fix and name the test scope that ran
+   - Step-by-step only: in the next response, offer **Run the full suite now** / **Continue without it** (`_LOUIE_/guidelines/execution-guidelines.md` § Test Scope). On auto-pilot or under `--agentic`, do not offer it and do not run it; the summary (or run report) states the scope
 
 ## Auto-Pilot
 

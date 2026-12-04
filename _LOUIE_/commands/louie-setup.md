@@ -114,6 +114,8 @@ Throughout the chain: every stop that ends a turn closes with a **phase breadcru
     - Read and follow `_LOUIE_/agents/tester.md`
     - Ava writes tests and gives a ship recommendation
 
+12b. **Run the full test suite once.** Setup is the first build of the project, so the whole suite runs here, with or without auto-pilot (`_LOUIE_/guidelines/execution-guidelines.md` § Test Scope). It also proves that the full-suite command in `tech-stack.md` § Test Commands works. A failure goes back to Max and Nina before step 13.
+
 13. **Hand off to the next feature:**
     - Tell the user which features remain `Planned` in the Features table and that the next one ships by running `louie-feature` (which will go straight to creating the `feature.md` from the already-captured `requirements.md`).
     - Add one line: the remaining features can also be built unattended, one fresh session each, with `bash _LOUIE_/tools/louie-run.sh` from the project root (`--once` for a first trial) — see `_LOUIE_/workflow/agentic-mode.md` § Unattended loop. Merging stays the user's call either way.
