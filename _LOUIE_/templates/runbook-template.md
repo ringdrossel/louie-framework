@@ -119,7 +119,7 @@ Controls how far each command runs unattended after the plan is approved. See `_
 **bugfix:** off
 **Set:** YYYY-MM-DD
 
-Valid values per command: `on` / `off` (default `off`). When `on`, the command runs the chain unattended after the plan-agreement gate (for `feature`/`extend`, that's Tom's playback confirmation, before `feature.md` is written) through to a final pre-merge summary. Auto-pilot stops before merge, never auto-creates a branch, runs Max at an `auto-fix-critical` floor, and pauses anyway if the written plan materially diverges from what was agreed. Per-call override: `louie-<command> --auto` / `--manual` (does not change this setting). `update`/`bugfix` have thin leverage (no pre-code gates).
+Valid values per command: `on` / `off` (default `off`). When `on`, the command runs the chain unattended after the plan-agreement gate (for `feature`/`extend`, that's Tom's playback confirmation, before `feature.md` is written) through to a final pre-merge summary. Auto-pilot stops before merge, never auto-creates a branch, runs Max at an `auto-fix-critical` floor, and pauses anyway if the written plan materially diverges from what was agreed. While `feature`/`extend` are `off`, their plan-agreement gate asks each run (this run only / always in this project — the latter sets the commands you pick, by default all four, to `on` here). Per-call override: `louie-<command> --auto` / `--manual` (does not change this setting). `update`/`bugfix` have thin leverage (no pre-code gates).
 
 ## Language
 

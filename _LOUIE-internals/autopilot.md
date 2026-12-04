@@ -68,11 +68,15 @@ Auto-pilot is a per-command setting (feature / extend / update / bugfix) because
 
 The gate-at-agreement is the **mechanism**; the other two just decide whether the user gets asked.
 
-1. **Inline choice at the agreement gate** — the core mechanism. When auto-pilot is *off* for the command, Tom's playback ends with a structured choice: **Approve & continue step-by-step** / **Approve & auto-pilot the rest** / **Revise the plan**. Works with zero configuration.
+1. **Inline choice at the agreement gate** — the core mechanism. When auto-pilot is *off* for the command, Tom's playback ends with a structured choice: **Continue step-by-step** / **Auto-pilot the rest** / **Auto-pilot always in this project** ("Revise" lives in Tom's playback loop). Works with zero configuration. The third option writes layer 2 from inside the gate — see § Persisting from the gate.
 2. **Persistent per-command setting** — stored in `runbook.md` `## Auto-Pilot`, managed by `louie-autopilot-mode`. When *on* for the command, the agreement gate **presents the agreement summary and proceeds without a second confirmation** (the discussion was the approval) — it does not re-ask "manual or auto-pilot?". Default **off** for all commands.
 3. **Per-call flag** — `louie-feature --auto` / `louie-feature --manual`. One-shot override of the persistent setting for that invocation. Does **not** mutate the runbook (mirrors `louie-review`'s override).
 
 Resolution order for a given run: `--auto`/`--manual` flag > persistent setting > inline choice at the gate.
+
+### Persisting from the gate
+
+The inline choice originally offered only "this run". A user who wanted auto-pilot everywhere answered the same question on every feature and concluded the setting was per feature: the persistent setting existed, but only behind `louie-autopilot-mode`, which nothing at the gate mentioned. The gate is where the user forms the intent, so the gate now carries the persistent answer too. "Auto-pilot always in this project" is followed by one scope question: **All commands** (first, because the user's model at that moment is "this project", not "this command") / **Only feature and extend** / **Choose per command**. The scope is asked rather than fixed because `on` for `update`/`bugfix` removes Max's end-of-review prompt in commands the user was not running when they answered — the maintainer wants all four, others may not. The follow-up costs one extra prompt once per project. `louie-autopilot-mode` also gained an "all commands" choice. There is deliberately no "never ask again, stay manual" option: `off` is the state where every gate asks, and one more option would crowd the choice.
 
 ### On-mode pause decision
 
