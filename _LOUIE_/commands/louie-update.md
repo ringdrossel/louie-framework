@@ -12,6 +12,8 @@ This command is for changes that are:
 - Contained within one feature's scope
 - Low risk and straightforward
 
+`louie-extend` also sends small extensions here (its Step 5a), so a task typed `extend` in a tracker does not get the full chain for a 40-line change.
+
 **Examples:** adjusting a default value, adding a simple validation, tweaking UI styling/layout, adding a single field to an entity, fixing a small bug, updating error messages, renaming a label.
 
 ## Procedure
@@ -31,6 +33,7 @@ This command is for changes that are:
    - Estimate lines of code affected
    - If likely **under 50 lines** → proceed
    - If likely **over 50 lines** → STOP and tell the user: "This looks bigger than a simple update. I'd recommend running `louie-extend` instead to get proper requirements and a review."
+   - **If the change alters an API** (adds, moves, or renames a field; changes a request or a response): the exact path of the field in the payload (`game.screenshotJob`, not "a new field") and the endpoints that carry it must be known before you implement. If the request does not say, ask — don't pick a place. A client may already be built against one shape.
    - **Only if the profile is `game`:** a change to story or level content (dialogue lines, chapter scripts, map data in a declared content path) is not an update — route it to `louie-content`. A change that alters a gameplay rule (not just a tuning value) goes to `louie-extend`, so Kai updates `mechanics.md`.
 
 4. **Implement the change:**
@@ -82,6 +85,7 @@ When invoked with `--agentic`, an autonomous agent is driving (full contract: `_
 
 - Auto-pilot is implied `on` (slim Max review runs as a loop at the project's review mode, raised to `auto-fix-all` when `manual`/unset — `_LOUIE_/workflow/agentic-mode.md`). `--agentic --manual` is a contradiction — stop.
 - **The feature must resolve without a prompt** (Step 2): if the invocation doesn't name it unambiguously, write a run report with `status: needs-human` and stop.
+- **An API change without the exact response path and endpoints** (Step 3) halts with `status: needs-human` and the question as the pending decision — never guess where a field goes.
 - **The 50-line escalation halts instead of asking:** write the run report with `status: needs-human` recommending `louie-extend --agentic`, leave the work uncommitted-but-intact, and stop. Same for a real bug surfacing mid-review — report `needs-human` recommending `louie-bugfix` rather than switching flows on your own.
 - On completion, write the run report to `_LOUIE-output/implementations/<feature>/run-report.md` (`status: completed`); the commit-message step still runs, the commit/merge decision stays human.
 - Last action of every agentic run: write `_LOUIE-output/run-status.md` (format: `_LOUIE_/workflow/agentic-mode.md` § Run status) — the unattended loop reads nothing else.
@@ -95,6 +99,8 @@ Tell the user:
 > "This change is bigger than expected — it's touching [X lines / Y files]. I'd recommend switching to `louie-extend` so we get proper requirements, a full review from Max, and tests from Ava. Want me to switch?"
 
 Do not continue a simple update that has grown complex. The 50-line limit exists to catch scope creep early.
+
+After the switch, `louie-extend` runs the full chain from its Step 6 — its size check (Step 5a) does not send the change back here.
 
 **If the slim review surfaces a real bug** (not a code-quality issue), drop into `louie-bugfix` — don't try to patch it inside the update flow.
 

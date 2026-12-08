@@ -4,6 +4,8 @@ When the user says **`louie-extend`**, follow this procedure to extend an existi
 
 > **Reset context before you start.** Ignore any framing from prior work in this session (bugfix mode, update mode, etc.). You are extending a feature. Verify the target against the steps below — don't trust your prior mental model of what the target is.
 
+> **Small extension?** Step 5a hands an extension under ~50 lines to the `louie-update` flow instead of the full chain.
+
 > **Auto-pilot:** before Step 6, resolve whether this run is unattended (see `## Auto-Pilot` at the bottom). It moves the approval gate to Tom's playback and lets Steps 7–10 run without stopping. The Procedure below is the **step-by-step (manual)** flow.
 
 > **Agentic:** invoked with `--agentic` (an autonomous agent is driving, no human can answer prompts)? Read `_LOUIE_/workflow/agentic-mode.md` first and see `## Agentic` at the bottom.
@@ -39,6 +41,18 @@ When the user says **`louie-extend`**, follow this procedure to extend an existi
 5. **Ask what the extension should do:**
    - If the user already described the extension, proceed
    - If not, ask: "What would you like to add or change in this feature?"
+
+5a. **Size check — a small extension runs the `louie-update` flow:**
+   - Estimate the lines of code the extension affects. It is **small** when all of these hold:
+     - likely **under 50 lines**
+     - contained within this one feature
+     - low risk and straightforward — no new architectural pattern, entity, or dependency, and no UI redesign
+     - nothing is open that would change the scope. For an API change that means the exact response path and the affected endpoints are known (`_LOUIE_/commands/louie-update.md` Step 3); if that is the only gap, ask that one question first, then decide
+     - **only if the profile is `game`:** no gameplay rule changes and no narrative data is needed (those need Kai / Mira, Steps 6b / 7b)
+   - **Small →** say so in one line ("This is a small change, so I'm running it as a `louie-update`: slim Max review, scoped tests, one Change History line. Tell me if you want the full chain.") and continue with `_LOUIE_/commands/louie-update.md` from its Step 3, for this feature (read whatever its Step 1 lists that you have not read yet). From here the run **is** a `louie-update`: its Auto-Pilot, Agentic, and Escalation sections apply, and nothing further in this file runs — no Tom interview, no "Extension: <date>" section in `requirements.md`, no Sophie evaluation, no new phase in `feature.md`, no Step 9 gate, no Ava pass.
+   - **Not small, or you are unsure →** continue with Step 6. When in doubt, stay on the full chain.
+   - **Never hand off** when the user or the task text asks for the full chain, or when this run came here from `louie-update`'s Escalation Rule (the change already proved bigger than 50 lines — don't send it back).
+   - If the update later grows past 50 lines, `louie-update`'s Escalation Rule sends it back here: resume at Step 6 with the full chain, keeping the work done so far.
 
 6. **Invoke Tom (Analyst) — Light Mode recommended:**
    - Read and follow `_LOUIE_/agents/analyst.md`
@@ -94,6 +108,7 @@ When invoked with `--agentic`, an autonomous agent is driving. Full contract: `_
 
 - **Auto-pilot is implied `on`** (per-run; ignore the runbook setting, never offer the inline choice; `--agentic --manual` is a contradiction — stop). Max runs at the project's review mode, raised to `auto-fix-all` when `manual`/unset (`_LOUIE_/workflow/agentic-mode.md`).
 - **The target feature must resolve without a prompt.** If the invocation doesn't name an existing feature folder unambiguously (Step 2/3), write a run report with `status: needs-human` naming the candidates and stop — never guess the target and never create a folder.
+- **The size check (Step 5a) runs without a prompt.** A small extension continues as `louie-update --agentic`; the run report names the hand-off and the line estimate. A missing API response path is not asked for — it stops the run with `status: needs-human` (`louie-update.md` § Agentic).
 - **Tom runs the evidential gate** against the task input instead of the extension interview (see `analyst.md` § Agentic): low-stakes gaps → documented assumptions appended with the "Extension: <date>" section; scope-defining gaps → `status: needs-human`.
 - **The deviation tripwire halts instead of pausing to ask** — fork into the run report, work stays resumable via `louie-continue`.
 - **The terminal summary becomes a run report** at `_LOUIE-output/implementations/<feature>/run-report.md` with `status: completed`. Merge stays the human's decision.

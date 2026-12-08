@@ -49,7 +49,7 @@ Write task specs to pass this gate: a spec that answers the four points above ru
 | A defect — behavior diverges from documented intent | `louie-bugfix --agentic` |
 | Several planned features to build in one go, with steps before/after | `louie-run` with a run spec (§ Unattended loop → Run tasks) |
 
-When unsure between `update` and `extend`, pick `extend` — `update`'s 50-line escalation would halt the run anyway. This table routes tasks you already have in hand; adapter-fetched tasks carry their own `louie_type` routing (see Composition).
+When unsure between `update` and `extend`, pick `extend` — `update`'s 50-line escalation would halt the run anyway, and `louie-extend` hands a small change to the `update` flow itself (its Step 5a). This table routes tasks you already have in hand; adapter-fetched tasks carry their own `louie_type` routing (see Composition).
 
 ## What happens during the run
 

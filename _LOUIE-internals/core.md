@@ -63,6 +63,15 @@ Additionally, a third rule (added later): **no merge to `main` without explicit 
 
 **Checkpoint** (same feedback thread): the breadcrumb's on-disk twin — every mid-chain stop also overwrites `_LOUIE-output/checkpoint.md` so the user can continue in a *fresh session* (`louie-continue` consumes and deletes it). Spec in `interaction-guidelines.md` § Checkpoint, design rationale in `_LOUIE-internals/continue.md` (it supersedes that file's original "no new state file" rule).
 
+### Extend / update: size routes both ways
+
+`louie-update` escalates to `louie-extend` past 50 lines; since ProjectWB #640 `louie-extend` Step 5a hands an extension under ~50 lines down to the `louie-update` flow. Why: a tracker task typed `extend` got the full chain (Tom, Sophie, feature-doc phase, gate, Ava) for a 40-line change (Dark Desires #635), and the type is set by whoever files the task, before anyone has looked at the code.
+
+- **The down-route needs no new flow.** `louie-update` already has the slim Max review, scoped tests, and the one-line Change History entry; Step 5a only adds the route. Nothing from extend is carried over (no "Extension: <date>" requirements section).
+- **It is announced, not asked.** One line, the user can object. A question would add back the gate the route removes.
+- **No ping-pong.** A run that arrived in extend from update's escalation is never handed back; a handed-off run that outgrows 50 lines returns to extend Step 6 with its work kept.
+- **"Nothing open" is part of small.** The update flow has no Tom, so the one check Tom would have made for a small API change lives in `louie-update` Step 3: exact response path and endpoints known, else ask (agentic: `needs-human`). Tom's concept intake (Step 0) and evidential gate (Step 4c) carry the same rule for the full chain.
+
 ## Naming Conventions
 
 ### Files

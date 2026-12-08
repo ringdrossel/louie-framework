@@ -142,6 +142,8 @@ louie-extend user-authentication
 Add OAuth2 support for Google and GitHub login.
 ```
 
+A small extension (under ~50 lines, contained, nothing open) does not get the full chain: `louie-extend` hands it to the `louie-update` flow — slim Max review, scoped tests, one Change History line. `louie-update` escalates the other way when a change outgrows 50 lines.
+
 ---
 
 ## Scenario 4: Bug Fix

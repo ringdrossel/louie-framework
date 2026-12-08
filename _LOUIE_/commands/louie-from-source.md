@@ -36,6 +36,7 @@ louie-from-source 42       — fetch task with ID 42
 6. **Concept handoff:**
    - If a concept is present: start with Tom (Analyst) in **concept-intake mode** (see `_LOUIE_/agents/analyst.md`, Step 0): Tom narrates what he understood from the concept ("Here is what I understood so far…"), asks any open questions and confirms the answers, then asks for explicit approval before handing over to Sophie (setup/feature/extend). For bugfix, the routed command runs the same gate itself — summarize the concept, confirm, then start diagnosis. The concept is the initial context document.
    - If a concept is absent: start the full chain from Tom (full interview).
+   - **No Tom intake for `update`, or for an `extend` that its size check hands to the update flow.** For `extend`, run `louie-extend` Steps 1–5a first; Tom's intake happens at its Step 6 only when the size check keeps the full chain. On the update flow the task text and concept are the request, and the command asks only what it still needs (for an API change: the exact response path and endpoints).
    - Either way, the routed command's normal confirmation gates still apply (architecture/tech-stack confirmed before feature work; feature doc approved before coding).
 
 7. **Resolution at handoff, "Done" on merge (not before).** The routed command ends at the merge-to-main gate, which is always the user's decision (Critical Rule #3).
